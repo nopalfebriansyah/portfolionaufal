@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Naufal's Portfolio</title>
+    <link rel="icon" type="image/png" href="Naufal's Profile.png">
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* =========================
+           GLOBAL
+        ========================= */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #6c757d;
+            margin-bottom: 50px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+        .navbar {
+            transition: 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                #f8f9fa,
+                #e9f2ff
+            );
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-title {
+            font-size: 55px;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            color: #0d6efd;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #6c757d;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .profile-box {
+    animation: floating 3s ease-in-out infinite;
+        }
+
+        .profile-circle {
+            width: 300px;
+            height: 300px;
+            margin: auto;
+
+            border-radius: 50%;
+            overflow: hidden;
+
+            box-shadow: 0 20px 50px rgba(13, 110, 253, 0.25);
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+}
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+        .about-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+        .skill-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(13,110,253,0.12);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background-color: #e9f2ff;
+            color: #0d6efd;
+
+            border-radius: 50%;
+
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           EDUCATION
+        ========================= */
+        .education-card {
+            background: white;
+            padding: 30px;
+            border-left: 5px solid #0d6efd;
+
+            border-radius: 10px;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+
+            transition: 0.3s;
+        }
+
+        .education-year {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .education-card:hover {
+            transform: translateX(5px);
+
+            box-shadow: 0 15px 30px rgba(13, 110, 253, 0.10);
+        }
+
+        /* =========================
+   EXPERIENCE
+========================= */
+
+.experience-card {
+    background: white;
+    padding: 30px;
+
+    border-radius: 15px;
+
+    border-left: 5px solid #0d6efd;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+
+    transition: 0.3s;
+}
+
+.experience-card:hover {
+    transform: translateX(5px);
+
+    box-shadow: 0 15px 30px rgba(13, 110, 253, 0.10);
+}
+
+.experience-date {
+    color: #0d6efd;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.experience-card h4 {
+    font-weight: 700;
+}
+
+.experience-card h6 {
+    font-weight: 600;
+}
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+        .contact-box {
+            background: #0d6efd;
+            color: white;
+            border-radius: 20px;
+            padding: 50px 30px;
+        }
+
+        .contact-box p {
+            color: rgba(255,255,255,0.85);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+        footer {
+            background-color: #212529;
+            color: white;
+            padding: 25px 0;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+        .btn {
+            border-radius: 8px;
+            padding: 11px 22px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           ANIMATION
+        ========================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 768px) {
+
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .profile-circle {
+                width: 220px;
+                height: 220px;
+                font-size: 70px;
+                margin-top: 50px;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand text-primary" href="#home">
+            Naufal's Portfolio
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarNav"
+        >
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#skills">
+                        Skills
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#education">
+                        Education
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="#experience">
+                        Experience
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section id="home">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <div class="hero-content">
+
+                    <p class="text-primary fw-bold mb-2">
+                        Hello, I'm
+                    </p>
+
+                    <h1 class="hero-title">
+                        Naufal <span>Febriansyah</span>
+                    </h1>
+
+                    <h4 class="mb-3">
+                        Web Developer & UI/UX Design
+                    </h4>
+
+                    <p class="hero-description">
+                        Seorang mahasiswa aktif dari Universitas Terbuka jurusan Sistem Informasi dengan latar belakang Rekayasa Perangkat Lunak.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a
+                            href="CV BARU NAUFAL FEBRIANSYAH_20260606_082813_0000.pdf"
+                            class="btn btn-outline-primary"
+                            download
+                        >
+                            Download CV
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="profile-box">
+
+                    <div class="profile-circle">
+                        <img src="Naufal's Profile.png" alt="profile-circle
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Tentang Saya
+            </h2>
+
+            <p class="section-subtitle">
+                Sedikit informasi tentang saya
+            </p>
+
+        </div>
+
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="about-card">
+
+                    <p>
+                        Saya Naufal Febriansyah, mahasiswa Sistem Informasi
+                        dengan latar belakang Rekayasa Perangkat Lunak.
+                        Saya memiliki ketertarikan di bidang Web Development
+                        dan Software Development.
+                    </p>
+
+                    <p>
+                        Saya memiliki pengalaman menggunakan HTML, CSS,
+                        JavaScript, PHP, MySQL, dan Bootstrap dalam membuat
+                        berbagai project website.
+                    </p>
+
+                    <p class="mb-0">
+                        Saya senang memecahkan masalah, mempelajari
+                        teknologi baru, dan mengembangkan solusi yang
+                        dapat memberikan manfaat bagi pengguna.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills" class="bg-light">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Skills
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- HTML -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        HTML
+                    </div>
+
+                    <h5>
+                        HTML
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Structure Website
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CSS -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        CSS
+                    </div>
+
+                    <h5>
+                        CSS
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Styling Website
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHP -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        PHP
+                    </div>
+
+                    <h5>
+                        PHP
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Backend Development
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MySQL -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        SQL
+                    </div>
+
+                    <h5>
+                        MySQL
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Database
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bootstrap -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        BS
+                    </div>
+
+                    <h5>
+                        Bootstrap
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Responsive Design
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- UI/UX -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        UI/UX Design
+                    </div>
+
+                    <h5>
+                        UI/UX Design
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Design UI/UX Website
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Design Graphic -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        Design Graphic
+                    </div>
+
+                    <h5>
+                        Design Graphic
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Graphic Design
+                    </p>
+
+                </div>
+
+            </div>
+            
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- =========================
+     
+========================= -->
+
+<section id="education" class="bg-light">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Education
+            </h2>
+
+        </div>
+
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="education-card mb-4">
+
+                    <div class="education-year">
+                        Agustus 2025 - Now
+                    </div>
+
+                    <h4 class="mt-2">
+                        Universitas Terbuka
+                    </h4>
+
+                    <p class="mb-0">
+                        Sistem Informasi
+                    </p>
+
+                </div>
+
+
+                <div class="education-card">
+
+                    <div class="education-year">
+                        Graduation
+                    </div>
+
+                    <h4 class="mt-2">
+                        SMK Negeri 12 Jakarta
+                    </h4>
+
+                    <p class="mb-0">
+                        Rekayasa Perangkat Lunak
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+
+<section id="experience">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Work Experience
+            </h2>
+
+        </div>
+
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <!-- EXPERIENCE 1 -->
+
+                <div class="experience-card mb-4">
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="experience-date">
+                                Juni 2025 - April 2026
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-9">
+
+                            <h4>
+                                Crew Store - PT. Tiga Pilar Familia
+                            </h4>
+
+                            <h6 class="text-primary mb-3">
+                                Full Time
+                            </h6>
+
+                            <p class="text-muted">
+                                Melakukan banyak hal mulai dari
+                                bongkar muat produk untuk di stock dan di pajang, memajang produk, melalukan stock
+                                produk, melayani pembeli, mencatat stock, menghitung stock, pengecekan stock,
+                                melaporkan stock.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPERIENCE 2 -->
+
+                <div class="experience-card mb-4">
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <div class="experience-date">
+                                April 2026 - Now
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-9">
+
+                            <h4>
+                                Maintenance Custodian - Harlan + Holden Indonesia
+                            </h4>
+
+                            <h6 class="text-primary mb-3">
+                                Full Time
+                            </h6>
+
+                            <p class="text-muted">
+                                Melakukan opening dan
+                                closing store, pembersihan di area store seperti kaca, dine in, dan gstrap, mengatur refill
+                                barang seperti snack, biji kopi, dan sauce, menghitung stock opname.
+                            </p>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box text-center">
+
+            <h2 class="fw-bold">
+                Mari Terhubung
+            </h2>
+
+            <p class="mt-3">
+                Saya terbuka untuk kesempatan kerja,
+                internship, maupun project di bidang
+                Web Development dan Software Development.
+            </p>
+
+            <div class="mt-4">
+
+                <a
+                    href="mailto:naufalff14@gmail.com"
+                    class="btn btn-light me-2"
+                >
+                    Email Saya
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <p class="mb-0">
+            © 2026 Naufal Febriansyah.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
